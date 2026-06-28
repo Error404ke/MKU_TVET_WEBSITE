@@ -1,0 +1,497 @@
+/* ===== General ===== */
+body {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    background: #f8f9fa;
+    padding-top: 0;
+}
+
+/* ===== Main Navigation - Blue Background ===== */
+.main-nav {
+    background: #1a237e !important;  /* Deep navy blue matching logo */
+    padding: 8px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.main-nav.scrolled {
+    background: #0d47a1 !important;  /* Slightly lighter on scroll */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-main {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.brand-sub {
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Navbar toggler for mobile */
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.3);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.main-nav .nav-link {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    padding: 10px 16px;
+    transition: all 0.3s;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.main-nav .nav-link i {
+    margin-right: 6px;
+    font-size: 0.9rem;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active {
+    color: #f9a825;
+}
+
+.main-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: #f9a825;
+    transition: width 0.3s;
+    border-radius: 2px;
+}
+
+.main-nav .nav-link:hover::after,
+.main-nav .nav-link.active::after {
+    width: 70%;
+}
+
+.nav-apply-btn {
+    border-radius: 25px;
+    padding: 8px 25px;
+    font-weight: 600;
+    background: #f9a825;
+    border: none;
+    color: #1a237e;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.nav-apply-btn:hover {
+    background: #e6a800;
+    color: #1a237e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(249, 168, 37, 0.4);
+}
+
+.nav-apply-btn i {
+    margin-right: 6px;
+}
+
+/* ===== Dropdown on Blue Navbar ===== */
+.dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    padding: 10px 0;
+    min-width: 220px;
+    margin-top: 5px;
+    background: #ffffff;
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    color: #444;
+    font-weight: 400;
+    transition: all 0.3s;
+}
+
+.dropdown-item:hover {
+    background: #f5f5f5;
+    color: #1a237e;
+    padding-left: 26px;
+}
+
+.dropdown-item i {
+    width: 20px;
+    color: #1a237e;
+}
+
+.dropdown-divider {
+    margin: 5px 0;
+    border-color: #eee;
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+    position: relative;
+    padding: 100px 0;
+    color: #fff;
+    overflow: hidden;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #1a237e, #0d47a1);
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 35, 126, 0.75);
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(26, 35, 126, 0.6) 0%, rgba(13, 71, 161, 0.4) 100%);
+    z-index: 2;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-section h1 {
+    font-weight: 900;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section .lead {
+    font-size: 1.25rem;
+    opacity: 0.95;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section .sub-text {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 30px;
+}
+
+.hero-section .btn-warning {
+    background: #f9a825;
+    border: none;
+    color: #1a237e;
+    font-weight: 600;
+    padding: 12px 35px;
+    border-radius: 30px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(249, 168, 37, 0.4);
+}
+
+.hero-section .btn-warning:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(249, 168, 37, 0.5);
+}
+
+.hero-section .btn-outline-light {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #fff;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.hero-section .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+.hero-logo {
+    max-width: 200px;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3));
+}
+
+/* ===== Sections ===== */
+.section-title {
+    font-weight: 700;
+    color: #1a237e;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #f9a825;
+}
+
+/* ===== Cards ===== */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== Grade Cards ===== */
+.grade-card {
+    text-align: center;
+    padding: 20px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.grade-card:hover {
+    border-color: #f9a825;
+}
+
+.grade-card .grade-icon {
+    font-size: 3rem;
+    color: #1a237e;
+    margin-bottom: 15px;
+}
+
+.grade-card .grade-count {
+    background: #f9a825;
+    color: #1a237e;
+    padding: 3px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ===== Department Cards ===== */
+.dept-card {
+    text-align: center;
+    padding: 30px 20px;
+    cursor: pointer;
+}
+
+.dept-card .dept-icon {
+    font-size: 3rem;
+    color: #1a237e;
+    margin-bottom: 15px;
+}
+
+.dept-card h5 {
+    font-weight: 700;
+    color: #1a237e;
+}
+
+/* ===== Gallery ===== */
+.gallery-card {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-card img {
+    transition: transform 0.5s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: #1a237e;
+    color: rgba(255,255,255,0.8);
+    padding: 60px 0 20px;
+}
+
+.footer h5 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    padding: 6px 0;
+}
+
+.footer-links li a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.footer-links li a:hover {
+    color: #f9a825;
+    padding-left: 5px;
+}
+
+.footer-contact li i {
+    width: 25px;
+    color: #f9a825;
+}
+
+.footer-social a {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-radius: 50%;
+    margin-right: 8px;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.footer-social a:hover {
+    background: #f9a825;
+    color: #1a237e;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(249, 168, 37, 0.3);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    margin-top: 40px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .main-nav .nav-link::after {
+        display: none;
+    }
+    
+    .navbar-nav {
+        padding: 15px 0;
+    }
+    
+    .navbar-nav .nav-item {
+        padding: 3px 0;
+    }
+    
+    .nav-apply-btn {
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .hero-section {
+        padding: 60px 0;
+        min-height: 400px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 0;
+        min-height: 350px;
+        text-align: center;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+    
+    .hero-section .btn-warning,
+    .hero-section .btn-outline-light {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .brand-main {
+        font-size: 1.1rem;
+    }
+    
+    .brand-sub {
+        font-size: 0.6rem;
+    }
+    
+    .hero-logo {
+        max-width: 120px;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 40px 0;
+        min-height: 300px;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.6rem;
+    }
+    
+    .navbar-brand img {
+        height: 40px !important;
+    }
+    
+    .hero-section .btn-warning,
+    .hero-section .btn-outline-light {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+    }
+}

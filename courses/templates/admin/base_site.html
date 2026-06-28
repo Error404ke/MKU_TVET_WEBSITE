@@ -1,0 +1,398 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    /* ===== ANIMATED BACKGROUND FOR ADMIN ===== */
+    body {
+        background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe) !important;
+        background-size: 400% 400% !important;
+        animation: adminGradient 15s ease infinite !important;
+        min-height: 100vh !important;
+    }
+    
+    @keyframes adminGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    /* Admin container with glass effect */
+    #container {
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        margin: 20px auto;
+        padding: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.2);
+        max-width: 1200px;
+    }
+    
+    /* Admin header with glass effect and logo */
+    #header {
+        background: rgba(26, 26, 46, 0.85) !important;
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        padding: 15px 20px !important;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    
+    /* Admin logo styling */
+    #header .admin-logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    #header .admin-logo img {
+        height: 45px;
+        width: auto;
+        border-radius: 8px;
+        border: 2px solid rgba(255,255,255,0.2);
+        padding: 3px;
+        background: rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    #header .admin-logo img:hover {
+        transform: scale(1.05);
+        border-color: rgba(255,255,255,0.5);
+    }
+    
+    #header .admin-logo .logo-text {
+        color: white;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    #header .admin-logo .logo-text .main {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    
+    #header .admin-logo .logo-text .sub {
+        font-size: 0.7rem;
+        opacity: 0.7;
+    }
+    
+    #header h1 {
+        color: white !important;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        margin: 0 !important;
+    }
+    
+    #header a {
+        color: rgba(255,255,255,0.9) !important;
+    }
+    
+    #header a:hover {
+        color: white !important;
+    }
+    
+    /* Module styling with glass effect */
+    .module, .module h2, .module caption {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 10px;
+    }
+    
+    .module h2, .module caption {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+        border-radius: 10px 10px 0 0 !important;
+        padding: 12px 15px !important;
+    }
+    
+    /* Dashboard module styling */
+    .dashboard .module table {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border-radius: 10px;
+    }
+    
+    .dashboard .module table th {
+        background: rgba(102, 126, 234, 0.1) !important;
+    }
+    
+    /* Button styling with gradient */
+    .button, input[type=submit], input[type=button], .submit-row input {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        border: none !important;
+        color: white !important;
+        padding: 10px 20px !important;
+        border-radius: 8px !important;
+        transition: all 0.3s ease !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    .button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .button.default, input[type=submit].default {
+        background: linear-gradient(135deg, #f093fb, #4facfe) !important;
+    }
+    
+    /* Object tools */
+    .object-tools a {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        border-radius: 8px !important;
+        padding: 8px 15px !important;
+        color: white !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .object-tools a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Breadcrumbs with glass effect */
+    div.breadcrumbs {
+        background: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(5px);
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    /* Changelist table styling */
+    #changelist .results table {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    #changelist .results table th {
+        background: rgba(102, 126, 234, 0.1) !important;
+        padding: 12px 15px !important;
+    }
+    
+    #changelist .results table tr:hover {
+        background: rgba(102, 126, 234, 0.05) !important;
+    }
+    
+    /* Filter sidebar with glass effect */
+    #changelist-filter {
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(5px);
+        border-radius: 10px;
+        padding: 15px;
+        border: 1px solid rgba(0,0,0,0.05);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    #changelist-filter h2 {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+        border-radius: 8px;
+        padding: 10px !important;
+        margin: -15px -15px 15px -15px !important;
+    }
+    
+    #changelist-filter a {
+        color: #667eea !important;
+        transition: color 0.3s ease;
+    }
+    
+    #changelist-filter a:hover {
+        color: #764ba2 !important;
+    }
+    
+    #changelist-filter a.selected {
+        color: #764ba2 !important;
+        font-weight: bold;
+    }
+    
+    /* Pagination styling */
+    .paginator {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border-radius: 8px;
+        padding: 10px 15px;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .paginator a {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+        border-radius: 6px;
+        padding: 5px 12px;
+        transition: all 0.3s ease;
+    }
+    
+    .paginator a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+    }
+    
+    .paginator .this-page {
+        background: linear-gradient(135deg, #f093fb, #4facfe) !important;
+        color: white !important;
+        border-radius: 6px;
+        padding: 5px 12px;
+    }
+    
+    /* Login page styling with logo */
+    .login #container {
+        max-width: 420px !important;
+        margin: 100px auto !important;
+        padding: 30px !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3) !important;
+    }
+    
+    .login #header {
+        background: transparent !important;
+        text-align: center;
+        padding: 0 0 20px 0 !important;
+        display: block !important;
+    }
+    
+    .login #header .admin-logo {
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .login #header .admin-logo img {
+        height: 80px !important;
+        margin-bottom: 15px;
+    }
+    
+    .login #header .admin-logo .logo-text .main {
+        font-size: 1.8rem !important;
+        color: #667eea !important;
+    }
+    
+    .login #header .admin-logo .logo-text .sub {
+        font-size: 0.9rem !important;
+        color: #888 !important;
+    }
+    
+    .login #header h1 {
+        display: none !important;
+    }
+    
+    .login .form-row {
+        padding: 10px 0 !important;
+    }
+    
+    .login input[type="text"], 
+    .login input[type="password"] {
+        width: 100% !important;
+        padding: 12px !important;
+        border: 2px solid rgba(102, 126, 234, 0.2) !important;
+        border-radius: 8px !important;
+        transition: border-color 0.3s ease !important;
+    }
+    
+    .login input[type="text"]:focus, 
+    .login input[type="password"]:focus {
+        border-color: #667eea !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    }
+    
+    .login .submit-row {
+        padding: 10px 0 0 0 !important;
+    }
+    
+    /* Animated particles for admin */
+    .admin-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+        overflow: hidden;
+    }
+    
+    .admin-particle {
+        position: absolute;
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        animation: adminFloat 20s infinite linear;
+    }
+    
+    .admin-particle:nth-child(1) { left: 10%; animation-duration: 15s; animation-delay: 0s; width: 15px; height: 15px; }
+    .admin-particle:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 2s; width: 25px; height: 25px; }
+    .admin-particle:nth-child(3) { left: 50%; animation-duration: 22s; animation-delay: 4s; width: 10px; height: 10px; }
+    .admin-particle:nth-child(4) { left: 70%; animation-duration: 16s; animation-delay: 1s; width: 30px; height: 30px; }
+    .admin-particle:nth-child(5) { left: 90%; animation-duration: 19s; animation-delay: 3s; width: 20px; height: 20px; }
+    .admin-particle:nth-child(6) { left: 20%; animation-duration: 21s; animation-delay: 5s; width: 18px; height: 18px; }
+    .admin-particle:nth-child(7) { left: 60%; animation-duration: 14s; animation-delay: 2s; width: 22px; height: 22px; }
+    .admin-particle:nth-child(8) { left: 80%; animation-duration: 17s; animation-delay: 4s; width: 12px; height: 12px; }
+    
+    @keyframes adminFloat {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    /* Responsive admin */
+    @media (max-width: 767px) {
+        #container {
+            margin: 10px !important;
+            padding: 15px !important;
+            border-radius: 10px !important;
+        }
+        
+        .login #container {
+            margin: 50px 10px !important;
+        }
+        
+        #header {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+        }
+        
+        #header .admin-logo {
+            flex-direction: column !important;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<!-- Custom logo for admin -->
+<div class="admin-logo">
+    <img src="{% static 'admin/img/logo.png' %}" alt="MKU TVET Logo" onerror="this.style.display='none'">
+    <div class="logo-text">
+        <span class="main">MKU TVET</span>
+        <span class="sub">Administration Panel</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block body %}
+{{ block.super }}
+<!-- Animated particles for admin -->
+<div class="admin-particles">
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+    <span class="admin-particle"></span>
+</div>
+{% endblock %}

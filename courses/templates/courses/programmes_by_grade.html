@@ -1,0 +1,46 @@
+{% extends 'courses/base.html' %}
+
+{% block title %}Programmes for {{ grade.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item active">{{ grade.name }} Programmes</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4">Programmes for {{ grade.name }}</h1>
+    
+    <div class="row">
+        {% for programme in programmes %}
+        <div class="col-md-4 mb-4">
+            <div class="card programme-card h-100">
+                {% if programme.video_url %}
+                <div class="ratio ratio-16x9">
+                    <video controls>
+                        <source src="{{ programme.video_url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ programme.name }}</h5>
+                    <span class="grade-badge">{{ programme.grade_required.name }}</span>
+                    <p class="card-text mt-2">
+                        <i class="fas fa-clock"></i> {{ programme.duration }}<br>
+                        <i class="fas fa-money-bill-wave"></i> {{ programme.fees }}
+                    </p>
+                    <a href="{% url 'programme_detail' programme.slug %}" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="lead">No programmes available for {{ grade.name }}.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

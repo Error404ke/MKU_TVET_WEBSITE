@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'courses:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'courses:home' %}#grades">Grades</a></li>
+            <li class="breadcrumb-item active">{{ grade.name }} Programmes</li>
+        </ol>
+    </nav>
+
+    <h1 class="section-title text-center">{{ grade.name }} - Alternative Programmes</h1>
+    <p class="text-center text-muted mb-4">{{ programmes|length }} programmes found</p>
+
+    {% if programmes %}
+        <div class="row">
+            {% for programme in programmes %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ programme.name }}</h5>
+                        <div class="mb-2">
+                            <span class="badge bg-info">Level {{ programme.level }}</span>
+                            <span class="badge bg-secondary">{{ programme.examining_body }}</span>
+                            <span class="badge bg-warning text-dark">{{ programme.duration }}</span>
+                        </div>
+                        <p class="card-text">
+                            <strong>Cluster Grades:</strong> {{ programme.cluster_grades }}
+                        </p>
+                        <p class="card-text">
+                            <strong>Fees:</strong> {{ programme.fees }}
+                        </p>
+                        <a href="{% url 'courses:programme_detail' programme.slug %}" class="btn btn-primary">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <h4>No programmes available</h4>
+            <p>Check back later for updates.</p>
+            <a href="{% url 'courses:home' %}" class="btn btn-primary">Go Home</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
