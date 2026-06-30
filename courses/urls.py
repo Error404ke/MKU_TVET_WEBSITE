@@ -10,5 +10,9 @@ urlpatterns = [
     path('programme/<slug:programme_slug>/', views.programme_detail, name='programme_detail'),
     path('gallery/', views.gallery, name='gallery'),
     path('gallery/<slug:category_slug>/', views.gallery_category, name='gallery_category'),
+    path('updates/', views.updates, name='updates'),
+    path('updates/<slug:slug>/', views.update_detail, name='update_detail'),
+    path('prospectus/', views.prospectus_list, name='prospectus_list'),
+    path('prospectus/download/<int:id>/', views.download_prospectus, name='download_prospectus'),
     path('contact/', views.contact, name='contact'),
 ]

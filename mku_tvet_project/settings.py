@@ -84,3 +84,8 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Custom settings for Equip Africa Institute
+PHONE_NUMBER = '0799178004'
+EMAIL = 'info@eai.ac.ke'
+LOCATION = 'Kitale, Kenya'

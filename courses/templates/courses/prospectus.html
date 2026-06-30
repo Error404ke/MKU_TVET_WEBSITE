@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="section-title text-center">Prospectus</h1>
+    <p class="text-center text-muted mb-4">Download our prospectus and course guides</p>
+    
+    {% if prospectus %}
+        <div class="row">
+            {% for item in prospectus %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="display-1 text-primary mb-3">
+                            <i class="fas {{ item.icon }}"></i>
+                        </div>
+                        <h5 class="card-title">{{ item.title }}</h5>
+                        <p class="card-text text-muted">{{ item.description|truncatewords:20 }}</p>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-file"></i> {{ item.get_file_size }}
+                            </span>
+                            <span class="badge bg-info">
+                                <i class="fas fa-download"></i> {{ item.download_count }} downloads
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'courses:download_prospectus' item.id %}" class="btn btn-primary w-100">
+                            <i class="fas fa-download"></i> Download Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <i class="fas fa-file-pdf fa-3x mb-3"></i>
+            <h4>No Prospectus Available</h4>
+            <p>Please check back later for prospectus and course guides.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,362 @@
+/* ===== Loading Animation ===== */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a237e, #0d47a1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Main Loader Container */
+.loader-container {
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Logo Animation */
+.loader-logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    animation: pulse-border 2s ease-in-out infinite;
+}
+
+.loader-logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    animation: spin-slow 8s linear infinite;
+}
+
+/* Loading Title */
+.loader-title {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.loader-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* Spinner Rings */
+.spinner-ring {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.spinner-ring div {
+    box-sizing: border-box;
+    display: block;
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border: 6px solid #f9a825;
+    border-radius: 50%;
+    animation: spin-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    border-color: #f9a825 transparent transparent transparent;
+}
+
+.spinner-ring div:nth-child(1) {
+    animation-delay: -0.45s;
+}
+
+.spinner-ring div:nth-child(2) {
+    animation-delay: -0.3s;
+}
+
+.spinner-ring div:nth-child(3) {
+    animation-delay: -0.15s;
+}
+
+/* Progress Bar - Changed to 3 seconds */
+.loader-progress {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    margin-top: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f9a825, #ffd54f);
+    border-radius: 3px;
+    animation: progress 3s ease-in-out forwards;  /* Changed from 5s to 3s */
+}
+
+/* Loading Text */
+.loading-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+/* Particles Background */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: float-particle linear infinite;
+}
+
+.particle:nth-child(1) {
+    left: 10%;
+    animation-duration: 8s;
+    animation-delay: 0s;
+    width: 8px;
+    height: 8px;
+}
+
+.particle:nth-child(2) {
+    left: 25%;
+    animation-duration: 10s;
+    animation-delay: 1s;
+    width: 5px;
+    height: 5px;
+}
+
+.particle:nth-child(3) {
+    left: 40%;
+    animation-duration: 7s;
+    animation-delay: 2s;
+    width: 10px;
+    height: 10px;
+}
+
+.particle:nth-child(4) {
+    left: 55%;
+    animation-duration: 9s;
+    animation-delay: 0.5s;
+    width: 6px;
+    height: 6px;
+}
+
+.particle:nth-child(5) {
+    left: 70%;
+    animation-duration: 11s;
+    animation-delay: 1.5s;
+    width: 7px;
+    height: 7px;
+}
+
+.particle:nth-child(6) {
+    left: 85%;
+    animation-duration: 8s;
+    animation-delay: 2.5s;
+    width: 9px;
+    height: 9px;
+}
+
+.particle:nth-child(7) {
+    left: 15%;
+    animation-duration: 12s;
+    animation-delay: 0.8s;
+    width: 5px;
+    height: 5px;
+}
+
+.particle:nth-child(8) {
+    left: 50%;
+    animation-duration: 9s;
+    animation-delay: 1.8s;
+    width: 8px;
+    height: 8px;
+}
+
+.particle:nth-child(9) {
+    left: 75%;
+    animation-duration: 10s;
+    animation-delay: 0.3s;
+    width: 6px;
+    height: 6px;
+}
+
+.particle:nth-child(10) {
+    left: 35%;
+    animation-duration: 8s;
+    animation-delay: 2.2s;
+    width: 7px;
+    height: 7px;
+}
+
+/* ===== Animations ===== */
+@keyframes spin-ring {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 20px rgba(249, 168, 37, 0.1);
+    }
+    50% {
+        border-color: rgba(249, 168, 37, 0.6);
+        box-shadow: 0 0 40px rgba(249, 168, 37, 0.2);
+    }
+}
+
+@keyframes spin-slow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float-particle {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes progress {
+    0% {
+        width: 0%;
+    }
+    20% {
+        width: 20%;
+    }
+    40% {
+        width: 45%;
+    }
+    60% {
+        width: 65%;
+    }
+    80% {
+        width: 85%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes dots {
+    0% {
+        content: '';
+    }
+    25% {
+        content: '.';
+    }
+    50% {
+        content: '..';
+    }
+    75% {
+        content: '...';
+    }
+    100% {
+        content: '';
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .loader-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .loader-logo img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .loader-title {
+        font-size: 1.5rem;
+    }
+    
+    .loader-subtitle {
+        font-size: 0.75rem;
+    }
+    
+    .spinner-ring {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .spinner-ring div {
+        width: 48px;
+        height: 48px;
+        margin: 6px;
+        border-width: 4px;
+    }
+    
+    .loader-progress {
+        width: 150px;
+    }
+}

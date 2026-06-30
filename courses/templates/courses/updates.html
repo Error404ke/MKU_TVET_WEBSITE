@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="section-title text-center">Latest Updates</h1>
+    
+    <!-- Category Filter -->
+    {% if categories %}
+    <div class="text-center mb-4">
+        <a href="{% url 'courses:updates' %}" class="btn btn-outline-primary btn-sm me-2 {% if not request.resolver_match.kwargs.category_slug %}active{% endif %}">
+            All
+        </a>
+        {% for category in categories %}
+        <a href="?category={{ category.slug }}" class="btn btn-outline-primary btn-sm me-2">
+            {{ category.name }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- Updates Grid -->
+    {% if updates %}
+        <div class="row">
+            {% for update in updates %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    {% if update.image %}
+                    <img src="{{ update.image.url }}" class="card-img-top" alt="{{ update.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        {% if update.category %}
+                        <span class="badge bg-primary mb-2">{{ update.category.name }}</span>
+                        {% endif %}
+                        {% if update.is_featured %}
+                        <span class="badge bg-warning text-dark mb-2">Featured</span>
+                        {% endif %}
+                        <h5 class="card-title">{{ update.title }}</h5>
+                        <p class="card-text text-muted small">{{ update.content|truncatewords:30 }}</p>
+                        <p class="text-muted small">
+                            <i class="fas fa-calendar-alt"></i> {{ update.created_at|date:"F d, Y" }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'courses:update_detail' update.slug %}" class="btn btn-primary btn-sm">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                        {% if update.link_url %}
+                        <a href="{{ update.link_url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <h4>No updates available</h4>
+            <p>Check back soon for the latest news.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

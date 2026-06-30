@@ -190,3 +190,83 @@ class GalleryItem(models.Model):
             return mark_safe(f'<span class="badge bg-info">🎥 Video</span>')
         return "No Media"
     image_preview.short_description = 'Preview'
+
+
+class UpdateCategory(models.Model):
+    """Categories for latest updates/news"""
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(unique=True)
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = 'Update Category'
+        verbose_name_plural = 'Update Categories'
+
+    def __str__(self):
+        return self.name
+
+
+class LatestUpdate(models.Model):
+    """Latest news and updates"""
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(unique=True)
+    category = models.ForeignKey(
+        UpdateCategory,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='updates'
+    )
+    content = models.TextField()
+    image = models.ImageField(upload_to='updates/', blank=True, null=True)
+    link_url = models.URLField(blank=True, null=True, help_text="Optional external link")
+    is_featured = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    order = models.IntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Latest Update'
+        verbose_name_plural = 'Latest Updates'
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('courses:update_detail', args=[self.slug])
+
+
+class Prospectus(models.Model):
+    """Prospectus documents for download"""
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    file = models.FileField(upload_to='prospectus/')
+    icon = models.CharField(max_length=50, default='fa-file-pdf', help_text="Font Awesome icon")
+    is_active = models.BooleanField(default=True)
+    order = models.IntegerField(default=0)
+    download_count = models.IntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order', 'title']
+        verbose_name = 'Prospectus'
+        verbose_name_plural = 'Prospectus'
+
+    def __str__(self):
+        return self.title
+
+    def get_file_size(self):
+        if self.file:
+            size = self.file.size
+            if size < 1024:
+                return f"{size} B"
+            elif size < 1024 * 1024:
+                return f"{size / 1024:.1f} KB"
+            else:
+                return f"{size / (1024 * 1024):.1f} MB"
+        return "0 B"

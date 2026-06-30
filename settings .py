@@ -104,7 +104,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
 
 # Custom settings for MKU TVET
-MKU_PHONE_NUMBER = '+254712345678'  # Change to actual MKU number
+MKU_PHONE_NUMBER = '+254799770646'  # Change to actual MKU number
 MKU_EMAIL = 'info@mku.ac.ke'
 MKU_LOCATION = 'Kitale, Kenya'
 
